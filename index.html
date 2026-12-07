@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Crodri — Director of Photography</title>
+<meta property="og:title" content="Bruno Crodri — Director of Photography">
+<meta name="description" content="Bruno Crodri, diretor de fotografia baseado em Florianópolis, SC. Publicidade, cinema e documentário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quieto, editorial, o frame fala primeiro
+   IDEA: uma folha de contato / mesa de luz de cinema no escuro
+   PICTURE: os próprios frames do Bruno, grandes, em 2.39:1 na grade
+   COLOUR and TYPE: preto #0b0b0b, branco quente #edebe6, cinza #8a8a86; Instrument Sans em maiúsculas pequenas
+   LAYOUT: cabeçalho fino, grade de 2 colunas sem respiro, 1 coluna no celular */
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#edebe6;--mut:#8a8a86;--line:#222220}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.cap{text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(3vw,16px);background:rgba(11,11,11,.92);backdrop-filter:blur(6px)}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font-weight:500;letter-spacing:.22em;font-size:14px}
+.brand span{color:var(--mut);font-size:11px;letter-spacing:.14em}
+nav{display:flex;gap:28px}
+nav a{color:var(--mut);padding:10px 0;transition:color .2s}
+nav a[aria-current=page],nav a:hover{color:var(--ink)}
+</style>
+<header>
+  <a class="brand" href="#work" aria-label="Bruno Crodri, voltar para o início"><b>BRUNO CRODRI</b><span class="cap" style="font-size:11px">Director of Photography</span></a>
+  <nav aria-label="Principal"><a class="cap" href="#work" data-nav="work">Work</a><a class="cap" href="#contact" data-nav="contact">Contact</a></nav>
+</header>
+
+<style>
+main{min-height:70vh}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 4px}
+@media(min-width:1500px){.grid.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;display:block;aspect-ratio:2.39/1;overflow:hidden;background:#161615}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,filter .4s}
+.tile .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .35s}
+.tile .t small{color:#cfccc6;font-size:11px;letter-spacing:.14em}
+.tile:hover .t,.tile:focus-visible .t{opacity:1}
+.tile:hover img{transform:scale(1.02)}
+.below{display:none}
+@media(hover:none),(max-width:700px){.tile .t{display:none}.below{display:block;padding:8px 4px 20px}.below small{display:block;color:var(--mut);font-size:11px;letter-spacing:.12em}}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:0;padding:0 12px}}
+</style>
+<main id="app" tabindex="-1"></main>
+
+<style>
+.proj{padding:clamp(24px,5vw,72px) max(3vw,16px) 40px;max-width:1320px;margin:0 auto}
+.proj h1{font-weight:500;font-size:clamp(22px,3vw,34px);letter-spacing:.12em;line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.ficha{display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mut);font-size:13px;margin:0 0 36px;padding:0;list-style:none}
+.ficha b{font-weight:400;color:var(--ink)}
+.films{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}.films:empty{display:none}
+.watch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);padding:12px 20px;transition:background .2s,color .2s}
+.watch:hover{background:var(--ink);color:var(--bg)}
+.nofilm{color:var(--mut);font-size:12px;margin-bottom:40px}
+.frames{display:grid;gap:10px}
+.frames img{width:100%;height:auto;display:block;background:#161615}
+@media(min-width:900px){.frames.pair{grid-template-columns:1fr 1fr}.frames.pair img:first-child{grid-column:1/-1}}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.pn a{color:var(--ink);transition:opacity .2s;padding:6px 0;line-height:1.5}.pn a:hover{opacity:.6}.pn small{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}.pn .nx{text-align:right}
+.contact{padding:clamp(40px,8vw,120px) max(3vw,16px);max-width:760px}
+.contact p{font-size:13px;line-height:1.7;margin:0 0 32px;max-width:520px;text-wrap:pretty}
+.contact dl{display:grid;grid-template-columns:11.5em 1fr;gap:7px 8px;margin:0;font-size:13px}
+.contact dt{color:var(--mut)}
+.contact dd{margin:0}
+.contact dd a{border-bottom:1px solid var(--line);transition:border-color .2s}.contact dd a:hover{border-color:var(--ink)}
+.ph{width:100%;background:#1a1a19;border:1px solid #232321}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
+.serie{display:flex;flex-direction:column;gap:6px}.serie .ph{margin-bottom:8px;transition:border-color .3s}.serie:hover .ph{border-color:var(--mut)}
+.serie small{color:var(--mut);font-size:11px}
+.book{max-width:1100px}.intro{max-width:620px;color:#cfccc6;font-size:16px;margin:0 0 40px}
+.seq{display:grid;gap:clamp(24px,6vw,80px);justify-items:center}.seq .ph{max-width:900px}.seq img{display:block;max-width:min(100%,1000px);max-height:88vh;width:auto;height:auto}
+.sc{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:8px;border:1px solid transparent;transition:border-color .3s}.serie:hover .sc{border-color:var(--mut)}
+@media(max-width:700px){
+header{padding:18px 16px;align-items:flex-start}
+.brand b{font-size:13px;letter-spacing:.2em}.brand span{font-size:11px;letter-spacing:.1em}
+nav{gap:18px}nav a{padding:0 0 10px;font-size:11px;line-height:19px}
+.grid{padding:0 16px}.below{padding:10px 0 26px}.below .cap{display:block;font-size:11px;line-height:1.5}.below small{margin-top:3px}
+.proj{padding:24px 16px 32px}.proj h1{font-size:19px;letter-spacing:.1em;line-height:1.35;margin-bottom:20px}
+.ficha{display:grid;grid-template-columns:1fr;gap:7px;margin-bottom:28px;font-size:13px}
+.ficha li{display:grid;grid-template-columns:11.5em 1fr;gap:8px}
+.frames{gap:8px}.films{margin-top:28px}.watch{width:100%;justify-content:center}
+.pn{gap:16px;margin-top:40px}.pn a{font-size:11px}
+.contact{padding:32px 16px 48px}.contact p{margin-bottom:28px}
+
+footer{padding:28px 16px;flex-direction:column;gap:10px}
+}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(3vw,16px);color:var(--mut);font-size:11px}
+footer a:hover{color:var(--ink)}
+footer .l{display:flex;gap:22px}
+</style>
+<footer>
+  <span class="cap" style="font-size:11px">Florianópolis, SC — Brasil</span>
+  <span class="l cap" style="font-size:11px"><a href="https://www.instagram.com/brunocrodri/">Instagram</a><a href="https://vimeo.com/user251034065">Vimeo</a></span>
+</footer>
+
+<script src="projetos.js"></script>
+<script>
+{
+
+
+const PROJ=window.PROJ,FOTO=window.FOTO||[],SHOW_FOTO=!!window.SHOW_FOTO;
+const app=document.getElementById('app');
+const ph=r=>`<div class="ph" style="aspect-ratio:${r}" role="img" aria-label="Espaço reservado para foto"></div>`;
+function photography(){
+  return `<section class="proj"><h1 style="position:absolute;left:-9999px">Photography</h1><div class="series">${FOTO.map(f=>`
+  <a class="serie" href="#${f.s}">${f.real?`<img class="sc" src="img/${f.s}/capa.webp" alt="${esc(f.t)}" loading="lazy">`:ph(f.r)}<span class="cap">${esc(f.t)}</span><small class="cap">${esc(f.lugar)}</small></a>`).join('')}</div></section>`;
+}
+function serie(f){
+  const k=FOTO.indexOf(f),prev=FOTO[(k-1+FOTO.length)%FOTO.length],next=FOTO[(k+1)%FOTO.length];
+  return `<article class="proj book"><h1>${esc(f.t)}</h1><ul class="ficha"><li><b>${esc(f.lugar)}</b></li><li>Fotografia <b>Bruno Crodri</b></li></ul>
+  ${f.txt?`<p class="intro">${esc(f.txt)}</p>`:''}
+  <div class="seq">${Array.from({length:f.n},(_,i)=>f.real?`<img src="img/${f.s}/${String(i+1).padStart(2,'0')}.webp" alt="${esc(f.t)}, foto ${i+1}" ${i>1?'loading="lazy"':''} decoding="async">`:ph(f.r)).join('')}</div>
+  <nav class="pn cap" aria-label="Outras séries"><a href="#${prev.s}">← ${esc(prev.t)}</a><a href="#${next.s}">${esc(next.t)} →</a></nav></article>`;
+}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(p,i)=>`img/${p.img||p.s}/${String(i).padStart(2,'0')}.webp`;
+const sub=p=>[p.cli,p.tipo].filter(Boolean).join(' · ');
+
+function work(){
+  return `<h1 class="sr-only" style="position:absolute;left:-9999px">Trabalhos</h1><div class="grid${PROJ.length>8?' many':''}">${PROJ.map((p,k)=>`
+  <div><a class="tile" href="#${p.s}"><img src="img/${p.img||p.s}/capa.webp" alt="Frame de ${esc(p.t)}, direção de fotografia de Bruno Crodri" ${k>3?'loading="lazy"':''} decoding="async" width="900" height="377"><span class="t"><span class="cap">${esc(p.t)}</span><small class="cap">${esc(sub(p))}</small></span></a>
+  <a class="below" href="#${p.s}" tabindex="-1"><span class="cap">${esc(p.t)}</span><small class="cap">${esc(sub(p))}</small></a></div>`).join('')}</div>`;
+}
+function project(p){
+  const k=PROJ.indexOf(p),prev=PROJ[(k-1+PROJ.length)%PROJ.length],next=PROJ[(k+1)%PROJ.length];
+  const fr=Array.from({length:p.n},(_,i)=>`<img src="${img(p,i+1)}" alt="${esc(p.t)}, frame ${i+1}" ${i>1?'loading="lazy"':''} decoding="async">`).join('');
+  const ficha=[['Direção de fotografia','Bruno Crodri'],p.dir&&['Direção',p.dir],...(p.cred||[]),p.cli&&['Cliente',p.cli],p.ag&&['Agência',p.ag],p.prod&&['Produtora',p.prod],['Formato',p.tipo],p.ano&&['Ano',p.ano],p.extra&&['Local',p.extra]].filter(Boolean);
+  return `<article class="proj"><h1>${esc(p.t)}</h1>
+  <ul class="ficha">${ficha.map(([a,b])=>`<li><span>${esc(a)}</span> <b>${esc(b)}</b></li>`).join('')}</ul>
+  <div class="frames${p.n>2?' pair':''}">${fr}</div>
+  <div class="films">${p.eps?p.eps.map((u,i)=>`<a class="watch cap" href="${esc(u)}">Watch ep. ${String(i+1).padStart(2,'0')} <span aria-hidden="true">→</span></a>`).join(''):p.film?`<a class="watch cap" href="${esc(p.film)}">Watch film <span aria-hidden="true">→</span></a>`:''}</div>
+  <nav class="pn cap" aria-label="Outros trabalhos"><a href="#${prev.s}"><small>← Anterior</small>${esc(prev.t)}</a><a class="nx" href="#${next.s}"><small>Próximo →</small>${esc(next.t)}</a></nav></article>`;
+}
+function contact(){
+  return `<section class="contact"><h1 style="position:absolute;left:-9999px">Contato</h1>
+  <p>Profissional do audiovisual desde 2013 e diretor de fotografia desde 2018, Bruno Crodri desenvolve trabalhos em cinema, documentário e publicidade. Sua prática articula observação, linguagem cinematográfica e colaboração com diretores e equipes de criação.</p>
+  <dl><dt>E-mail</dt><dd><a href="mailto:crodribruno@gmail.com">crodribruno@gmail.com</a></dd>
+  <dt>Instagram</dt><dd><a href="https://www.instagram.com/brunocrodri/">@brunocrodri</a></dd>
+  <dt>Vimeo</dt><dd><a href="https://vimeo.com/user251034065">Bruno Crodri</a></dd>
+  <dt>Base</dt><dd>Grande Florianópolis, SC</dd></dl></section>`;
+}
+function route(){
+  const h=location.hash.slice(1)||'work';
+  const p=PROJ.find(x=>x.s===h),f=SHOW_FOTO?FOTO.find(x=>x.s===h):null;
+  const sec=p?'work':f||(SHOW_FOTO&&h==='photography')?'photography':h==='contact'?'contact':'work';
+  app.innerHTML=p?project(p):f?serie(f):(SHOW_FOTO&&h==='photography')?photography():h==='contact'?contact():work();
+  document.title=(p||f)?`${(p||f).t} — Bruno Crodri`:sec==='work'?'Bruno Crodri — Director of Photography':`${sec[0].toUpperCase()+sec.slice(1)} — Bruno Crodri`;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===sec));
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

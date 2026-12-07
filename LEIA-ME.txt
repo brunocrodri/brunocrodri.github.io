@@ -1,0 +1,57 @@
+SITE BRUNO CRODRI — COMO FUNCIONA E COMO PUBLICAR
+=================================================
+
+O QUE TEM NESTA PASTA
+- index.html ...... o site (visual e funcionamento). Normalmente você não precisa mexer.
+- projetos.js ..... a lista de trabalhos: títulos, créditos, links e ordem. É aqui que você edita.
+- img/ ............ uma pasta por trabalho, com capa.webp (imagem da grade) e 01.webp, 02.webp... (galeria).
+
+PARA VER NO SEU COMPUTADOR
+Dê dois cliques no index.html. Ele abre no navegador.
+
+
+PUBLICAR DE GRAÇA NO GITHUB PAGES (uma vez só)
+-----------------------------------------------
+1. Crie uma conta grátis em github.com.
+   Escolha bem o nome de usuário: ele vira o endereço do site.
+   Exemplo: usuário "brunocrodri" → site em brunocrodri.github.io
+
+2. Crie um repositório:
+   botão "+" no canto superior direito → "New repository".
+   - Repository name: escreva EXATAMENTE  seuusuario.github.io
+     (ex.: brunocrodri.github.io)
+   - Deixe marcado "Public".
+   - Clique em "Create repository".
+
+3. Suba os arquivos:
+   na página do repositório, clique no link "uploading an existing file".
+   Arraste para a janela o index.html, o projetos.js, este LEIA-ME e a pasta img inteira.
+   Espere terminar de carregar e clique no botão verde "Commit changes".
+
+4. Ligue o site:
+   aba "Settings" → menu "Pages" à esquerda.
+   Em "Branch", escolha "main" e "/ (root)" → "Save".
+
+5. Espere 1 ou 2 minutos e abra  https://seuusuario.github.io
+   O site está no ar.
+
+
+PARA ATUALIZAR DEPOIS
+---------------------
+- Trocar a ordem, os créditos ou os links: no GitHub, clique no projetos.js → ícone de lápis (Edit) → altere → "Commit changes". O site atualiza em 1–2 minutos.
+- Trocar imagens: entre na pasta do trabalho em img/, envie os novos arquivos com o MESMO nome (01.webp, capa.webp...) por "Add file" → "Upload files".
+- Ou peça para o Claude: mande o que quer mudar e ele devolve os arquivos prontos.
+
+
+DOMÍNIO PRÓPRIO (opcional, pago)
+--------------------------------
+- brunocrodri.com.br: cerca de R$ 40/ano no registro.br (precisa de CPF).
+- Depois de comprar, no GitHub: Settings → Pages → "Custom domain", e no registro.br você aponta o domínio para o GitHub.
+  Peça ajuda ao Claude nesse passo, que ele te guia com os valores exatos.
+
+
+CUIDADOS
+--------
+- Sempre guarde uma cópia desta pasta antes de mudar algo.
+- No projetos.js, cada trabalho fica entre { } e termina com vírgula; textos ficam entre aspas simples ' '.
+  Se o site ficar em branco depois de uma edição, provavelmente faltou uma vírgula ou uma aspa.
