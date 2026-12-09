@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(3vw,16px);background:rgba(11,11,11,.92);backdrop-filter:blur(6px)}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:40px max(3vw,16px) 38px;background:rgba(11,11,11,.92);backdrop-filter:blur(6px)}
 .brand{display:flex;flex-direction:column;gap:2px}
 .brand b{font-weight:500;letter-spacing:.22em;font-size:14px}
 .brand span{color:var(--mut);font-size:11px;letter-spacing:.14em}
@@ -81,9 +81,9 @@ main{min-height:70vh}
 @media(min-width:900px){.frames.pair{grid-template-columns:1fr 1fr}.frames.pair img:first-child,.frames.pair img:last-child:nth-child(even){grid-column:1/-1}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pn a{color:var(--ink);transition:opacity .2s;padding:6px 0;line-height:1.5}.pn a:hover{opacity:.6}.pn small{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}.pn .nx{text-align:right}
-.contact{min-height:calc(100svh - 190px);padding:24px max(3vw,16px) 40px;display:grid;grid-template-columns:auto minmax(0,420px);justify-content:center;align-content:center;align-items:end;gap:clamp(40px,4.5vw,72px)}
+.contact{min-height:calc(100svh - 225px);padding:24px max(3vw,16px) 40px;display:grid;grid-template-columns:auto minmax(0,420px);justify-content:center;align-content:center;align-items:end;gap:clamp(40px,4.5vw,72px)}
 .contact figure{margin:0;grid-column:1;grid-row:1}
-.contact figure img{display:block;height:min(calc(100svh - 260px),600px);width:auto;max-width:100%;aspect-ratio:var(--fr,4/5);object-fit:cover;object-position:50% 42%;background:#151514}
+.contact figure img{display:block;height:min(calc(100svh - 295px),600px);width:auto;max-width:100%;aspect-ratio:var(--fr,4/5);object-fit:cover;object-position:50% 42%;background:#151514}
 .contact .txt{grid-column:2;grid-row:1}
 .contact p{font-size:12px;line-height:1.75;margin:0 0 34px;max-width:400px;color:var(--mut);text-wrap:pretty}
 .contact h2{font:400 15px/1 "Archivo Black",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 9px}
@@ -92,7 +92,7 @@ main{min-height:70vh}
 .contact .it a{border-bottom:1px solid var(--line);transition:border-color .2s}.contact .it a:hover{border-color:var(--ink)}
 .ph{width:100%;background:#1a1a19;border:1px solid #232321}
 .photo{padding:clamp(8px,1.5vw,20px) max(3vw,16px) 8px;display:flex;flex-direction:column;align-items:center}
-.photo .stage{position:relative;width:100%;height:calc(100svh - 190px);min-height:280px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
+.photo .stage{position:relative;width:100%;height:calc(100svh - 225px);min-height:280px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
 .photo .stage img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain;transition:opacity .3s}
 .photo .stage img.fade{opacity:0}
 .photo .hit{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;padding:0;min-height:0;cursor:w-resize}
@@ -109,7 +109,7 @@ main{min-height:70vh}
 .seq{display:grid;gap:clamp(24px,6vw,80px);justify-items:center}.seq .ph{max-width:900px}.seq img{display:block;max-width:min(100%,1000px);max-height:88vh;width:auto;height:auto}
 .sc{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:8px;border:1px solid transparent;transition:border-color .3s}.serie:hover .sc{border-color:var(--mut)}
 @media(max-width:700px){
-header{padding:16px 16px 12px;flex-direction:column;align-items:flex-start;gap:10px}
+header{padding:26px 16px 20px;flex-direction:column;align-items:flex-start;gap:10px}
 .brand b{font-size:13px;letter-spacing:.2em}.brand span{font-size:11px;letter-spacing:.1em}
 nav{gap:20px}nav a{padding:4px 0;font-size:11px;line-height:19px}
 .grid{padding:0 16px}.below{padding:10px 0 26px}.below .cap{display:block;font-size:11px;line-height:1.5}.below small{margin-top:3px}
