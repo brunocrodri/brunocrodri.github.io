@@ -48,7 +48,7 @@ nav a[aria-current=page],nav a:hover{color:var(--ink)}
 </style>
 <header>
   <a class="brand" href="#work" aria-label="Bruno Crodri, voltar para o início"><b>BRUNO CRODRI</b><span class="cap" style="font-size:11px">Director of Photography</span></a>
-  <nav aria-label="Principal"><a class="cap" href="#work" data-nav="work">Work</a><a class="cap" href="#contact" data-nav="contact">Contact</a></nav>
+  <nav aria-label="Principal"><a class="cap" href="#work" data-nav="work">Work</a><a class="cap" href="#photography" data-nav="photography">Photography</a><a class="cap" href="#contact" data-nav="contact">Contact</a></nav>
 </header>
 
 <style>
@@ -88,6 +88,11 @@ main{min-height:70vh}
 .contact dd{margin:0}
 .contact dd a{border-bottom:1px solid var(--line);transition:border-color .2s}.contact dd a:hover{border-color:var(--ink)}
 .ph{width:100%;background:#1a1a19;border:1px solid #232321}
+.photo{display:grid;gap:clamp(40px,9vw,120px);padding:clamp(24px,5vw,72px) max(3vw,16px) 40px;justify-items:center}
+.photo img{display:block;width:100%;height:auto;background:#151514}
+.photo .h{width:min(100%,1180px)}.photo .v{width:min(100%,calc(86vh*.667),620px)}
+.photo .pair{width:min(100%,1180px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+@media(max-width:700px){.photo{gap:36px;padding:20px 16px 32px}.photo .pair{grid-template-columns:1fr;gap:36px}}
 .series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
 .serie{display:flex;flex-direction:column;gap:6px}.serie .ph{margin-bottom:8px;transition:border-color .3s}.serie:hover .ph{border-color:var(--mut)}
 .serie small{color:var(--mut);font-size:11px}
@@ -95,9 +100,9 @@ main{min-height:70vh}
 .seq{display:grid;gap:clamp(24px,6vw,80px);justify-items:center}.seq .ph{max-width:900px}.seq img{display:block;max-width:min(100%,1000px);max-height:88vh;width:auto;height:auto}
 .sc{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:8px;border:1px solid transparent;transition:border-color .3s}.serie:hover .sc{border-color:var(--mut)}
 @media(max-width:700px){
-header{padding:18px 16px;align-items:flex-start}
+header{padding:16px 16px 12px;flex-direction:column;align-items:flex-start;gap:10px}
 .brand b{font-size:13px;letter-spacing:.2em}.brand span{font-size:11px;letter-spacing:.1em}
-nav{gap:18px}nav a{padding:0 0 10px;font-size:11px;line-height:19px}
+nav{gap:20px}nav a{padding:4px 0;font-size:11px;line-height:19px}
 .grid{padding:0 16px}.below{padding:10px 0 26px}.below .cap{display:block;font-size:11px;line-height:1.5}.below small{margin-top:3px}
 .proj{padding:24px 16px 32px}.proj h1{font-size:19px;letter-spacing:.1em;line-height:1.35;margin-bottom:20px}
 .ficha{display:grid;grid-template-columns:1fr;gap:7px;margin-bottom:28px;font-size:13px}
@@ -122,12 +127,17 @@ footer .l{display:flex;gap:22px}
 {
 
 
-const PROJ=window.PROJ,FOTO=window.FOTO||[],SHOW_FOTO=!!window.SHOW_FOTO;
+const PROJ=window.PROJ,FOTOS=window.FOTOS||[],FOTO=[],SHOW_FOTO=!!window.SHOW_FOTO;
 const app=document.getElementById('app');
 const ph=r=>`<div class="ph" style="aspect-ratio:${r}" role="img" aria-label="Espaço reservado para foto"></div>`;
 function photography(){
-  return `<section class="proj"><h1 style="position:absolute;left:-9999px">Photography</h1><div class="series">${FOTO.map(f=>`
-  <a class="serie" href="#${f.s}">${f.real?`<img class="sc" src="img/${f.s}/capa.webp" alt="${esc(f.t)}" loading="lazy">`:ph(f.r)}<span class="cap">${esc(f.t)}</span><small class="cap">${esc(f.lugar)}</small></a>`).join('')}</div></section>`;
+  const im=(k,r)=>`<img src="img/photography/${String(k+1).padStart(2,'0')}.webp" alt="Fotografia de Bruno Crodri, ${k+1}" width="${Math.round(r*1000)}" height="1000" ${k>2?'loading="lazy"':''} decoding="async">`;
+  let out='',k=0;
+  while(k<FOTOS.length){
+    if(FOTOS[k]<1&&FOTOS[k+1]<1){out+=`<div class="pair">${im(k,FOTOS[k])}${im(k+1,FOTOS[k+1])}</div>`;k+=2}
+    else{out+=`<div class="${FOTOS[k]<1?'v':'h'}">${im(k,FOTOS[k])}</div>`;k++}
+  }
+  return `<section class="photo"><h1 style="position:absolute;left:-9999px">Photography</h1>${out}</section>`;
 }
 function serie(f){
   const k=FOTO.indexOf(f),prev=FOTO[(k-1+FOTO.length)%FOTO.length],next=FOTO[(k+1)%FOTO.length];

@@ -25,13 +25,10 @@ window.PROJ=[
  {s:'entre-a-diaspora-e-a-polvora',t:'ENTRE A DIÁSPORA E A PÓLVORA',tipo:'Curta documental / poesia',ano:2021,dir:'Teno Broll',cred:[['Poesia e roteiro','Preto Lauffer']],n:3}
 ];
 
-/* ---- PHOTOGRAPHY (aba escondida por enquanto) ----
-   Para mostrar a aba: troque false por true na linha abaixo
-   e coloque de volta o link "Photography" no menu do index.html. */
-window.SHOW_FOTO=false; /* mudar para true para mostrar a aba PHOTOGRAPHY */
-window.FOTO=[
- {s:'sururu',t:'SURURU',lugar:'Maceió, AL',txt:'Na comunidade do Brejal, em Maceió, as cascas do sururu viram problema de saúde nas ruas. Itamácio, morador do bairro, transformou essas sobras em matéria-prima para um cobogó cerâmico.',n:15,r:'3/2'},
- {s:'lab-kodak-colorplus-200',t:'LABORATÓRIO — KODAK COLORPLUS 200',lugar:'35mm analógico',n:8,r:'3/2'},
- {s:'lab-fujifilm-xtra-400',t:'LABORATÓRIO — FUJIFILM XTRA 400',lugar:'35mm analógico',n:13,r:'3/2'},
- {s:'lab-one-hundred-100',t:'LABORATÓRIO — ONE HUNDRED 100',lugar:'35mm analógico',n:13,r:'3/2'}
-];
+/* ---- PHOTOGRAPHY ----
+   Uma página só, com todas as fotos em sequência.
+   Fotos em img/photography/01.webp, 02.webp... na ordem em que aparecem.
+   FOTOS = proporção (largura/altura) de cada foto, na mesma ordem.
+   Para esconder a aba: troque true por false. */
+window.SHOW_FOTO=true;
+window.FOTOS=[1.501,1.501,1.501,1.509,1.509,1.509,1.509,1.509,1.509,1.509,1.509,0.663,0.663,1.508,1.509,0.663,1.509,1.509,1.509,1.509,0.663,1.509,0.663,1.498,0.668,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,1.498,0.667,1.667,1.5];
