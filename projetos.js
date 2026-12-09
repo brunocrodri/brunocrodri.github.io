@@ -15,9 +15,9 @@
    ========================================================= */
 window.PROJ=[
  {s:'avai-a-lenda-do-leao',t:'A LENDA DO LEÃO',cli:'Avaí',ag:'9mm',tipo:'Filme publicitário',ano:2026,dir:'Gennaro Fattori',prod:'Studio 20',film:'https://vimeo.com/1228615169',n:5},
- {s:'eu-sonhei-que-o-sol-ia-engolir-a-terra',t:'EU SONHEI QUE O SOL IA ENGOLIR A TERRA',tipo:'Curta-metragem',ano:2026,dir:'Marcel Junior',n:7},
+ {s:'eu-sonhei-que-o-sol-ia-engolir-a-terra',t:'EU SONHEI QUE O SOL IA ENGOLIR A TERRA',tipo:'Curta-metragem',ano:2026,dir:'Marcel Junior',st:'Em pós-produção',n:7},
  {s:'o-abutre',t:'O ABUTRE',film:'https://www.youtube.com/watch?v=vKF0VcgRcJg&t=235s',tipo:'Curta-metragem',ano:2024,dir:'Cristopher Fernandes',n:7},
- {s:'gugie',t:'GUGIE',tipo:'Documentário',ano:2024,dir:'Cíntia Domit Bittar',prod:'Novelo Filmes',n:11},
+ {s:'gugie',t:'GUGIE',tipo:'Documentário',ano:2024,dir:'Cíntia Domit Bittar',prod:'Novelo Filmes',st:'Em pós-produção',n:11},
  {s:'serie-gennaro',t:'UDESC',eps:['https://www.youtube.com/watch?v=UHBThN9nKuQ','https://www.youtube.com/watch?v=WCDdoh-7ND0','https://www.youtube.com/watch?v=jPDCyNOHFys','https://www.youtube.com/watch?v=6SjLzfdFtAk'],tipo:'Série publicitária',ano:2026,dir:'Gennaro Fattori',n:7},
  {s:'weg-som-da-evolucao',t:'SOM DA EVOLUÇÃO',cli:'WEG · 63 anos',tipo:'Filme publicitário institucional',ano:2026,dir:'Gennaro Fattori',prod:'Studio 20',film:'https://vimeo.com/1228615603',n:3},
  {s:'los-nadies',t:'LOS NADIES',tipo:'Filme',dir:'Teno Broll',prod:'ECOA Filmes',extra:'Oaxaca, México',n:5},
