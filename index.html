@@ -18,7 +18,7 @@
 <meta name="description" content="Bruno Crodri, diretor de fotografia baseado em Florianópolis, SC. Publicidade, cinema e documentário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quieto, editorial, o frame fala primeiro
    IDEA: uma folha de contato / mesa de luz de cinema no escuro
@@ -81,15 +81,15 @@ main{min-height:70vh}
 @media(min-width:900px){.frames.pair{grid-template-columns:1fr 1fr}.frames.pair img:first-child,.frames.pair img:last-child:nth-child(even){grid-column:1/-1}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pn a{color:var(--ink);transition:opacity .2s;padding:6px 0;line-height:1.5}.pn a:hover{opacity:.6}.pn small{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}.pn .nx{text-align:right}
-.contact{padding:clamp(24px,4vw,56px) max(3vw,16px) clamp(40px,5vw,72px);display:grid;grid-template-columns:auto minmax(0,540px);justify-content:start;align-items:end;gap:clamp(32px,4vw,64px)}
+.contact{min-height:calc(100svh - 190px);padding:24px max(3vw,16px) 40px;display:grid;grid-template-columns:auto minmax(0,420px);justify-content:center;align-content:center;align-items:end;gap:clamp(40px,4.5vw,72px)}
 .contact figure{margin:0;grid-column:1;grid-row:1}
-.contact figure img{display:block;height:min(calc(100svh - 220px),820px);width:auto;max-width:100%;aspect-ratio:1100/1649;object-fit:cover;background:#151514}
-.contact .txt{grid-column:2;grid-row:1;padding-bottom:4px}
-.contact p{font-size:13px;line-height:1.7;margin:0 0 32px;max-width:520px;text-wrap:pretty}
-.contact dl{display:grid;grid-template-columns:11.5em 1fr;gap:7px 8px;margin:0;font-size:13px}
-.contact dt{color:var(--mut)}
-.contact dd{margin:0}
-.contact dd a{border-bottom:1px solid var(--line);transition:border-color .2s}.contact dd a:hover{border-color:var(--ink)}
+.contact figure img{display:block;height:min(calc(100svh - 260px),600px);width:auto;max-width:100%;aspect-ratio:var(--fr,4/5);object-fit:cover;object-position:50% 42%;background:#151514}
+.contact .txt{grid-column:2;grid-row:1}
+.contact p{font-size:12px;line-height:1.75;margin:0 0 34px;max-width:400px;color:var(--mut);text-wrap:pretty}
+.contact h2{font:400 15px/1 "Archivo Black",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 9px}
+.contact .it{margin:0 0 24px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.contact .it:last-child{margin-bottom:0}
+.contact .it a{border-bottom:1px solid var(--line);transition:border-color .2s}.contact .it a:hover{border-color:var(--ink)}
 .ph{width:100%;background:#1a1a19;border:1px solid #232321}
 .photo{padding:clamp(8px,1.5vw,20px) max(3vw,16px) 8px;display:flex;flex-direction:column;align-items:center}
 .photo .stage{position:relative;width:100%;height:calc(100svh - 190px);min-height:280px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
@@ -118,7 +118,7 @@ nav{gap:20px}nav a{padding:4px 0;font-size:11px;line-height:19px}
 .ficha li{display:grid;grid-template-columns:11.5em 1fr;gap:8px}
 .frames{gap:8px}.films{margin-top:28px}.watch{width:100%;justify-content:center}
 .pn{gap:16px;margin-top:40px}.pn a{font-size:11px}
-.contact{padding:16px 16px 48px;grid-template-columns:1fr;gap:32px}.contact figure,.contact .txt{grid-column:1;grid-row:auto}.contact figure img{width:100%;height:auto}.contact p{margin-bottom:28px}
+.contact{min-height:0;padding:16px 16px 48px;grid-template-columns:1fr;gap:32px}.contact figure,.contact .txt{grid-column:1;grid-row:auto}.contact figure img{width:100%;height:auto}.contact p{margin-bottom:28px}
 
 footer{padding:28px 16px;flex-direction:column;gap:10px}
 }
@@ -192,10 +192,10 @@ function contact(){
   return `<section class="contact"><h1 style="position:absolute;left:-9999px">Contato</h1>
   <figure><img src="img/contact/bruno.webp?v=1" alt="Bruno Crodri operando câmera no set" width="1100" height="1649" decoding="async"></figure>
   <div class="txt"><p>Profissional do audiovisual desde 2013 e diretor de fotografia desde 2018, Bruno Crodri desenvolve trabalhos em cinema, documentário e publicidade. Sua prática articula observação, linguagem cinematográfica e colaboração com diretores e equipes de criação.</p>
-  <dl><dt>E-mail</dt><dd><a href="mailto:crodribruno@gmail.com">crodribruno@gmail.com</a></dd>
-  <dt>Instagram</dt><dd><a href="https://www.instagram.com/brunocrodri/">@brunocrodri</a></dd>
-  <dt>Base</dt><dd>Grande Florianópolis, SC</dd>
-  <dt>DRT</dt><dd>0006379/SC — Diretor de fotografia</dd></dl></div></section>`;
+  <div class="it"><h2>E-mail</h2><a href="mailto:crodribruno@gmail.com">crodribruno@gmail.com</a></div>
+  <div class="it"><h2>Instagram</h2><a href="https://www.instagram.com/brunocrodri/">@brunocrodri</a></div>
+  <div class="it"><h2>Base</h2>Grande Florianópolis, SC</div>
+  <div class="it"><h2>DRT</h2>0006379/SC — Diretor de fotografia</div></div></section>`;
 }
 function route(){
   const h=location.hash.slice(1)||'work';
