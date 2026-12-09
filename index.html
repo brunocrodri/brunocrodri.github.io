@@ -129,7 +129,7 @@ footer .l{display:flex;gap:22px}
   <span class="l cap" style="font-size:11px"><a href="https://www.instagram.com/brunocrodri/">Instagram</a><a href="https://vimeo.com/user251034065">Vimeo</a></span>
 </footer>
 
-<script src="projetos.js?v=20261209c"></script>
+<script src="projetos.js?v=20261209d"></script>
 <script>
 {
 
@@ -139,7 +139,7 @@ const app=document.getElementById('app');
 const ph=r=>`<div class="ph" style="aspect-ratio:${r}" role="img" aria-label="Espaço reservado para foto"></div>`;
 function photography(){
   const n=k=>String(k+1).padStart(2,'0');
-  const im=k=>`<button style="--r:${FOTOS[k]}" data-k="${k}" aria-label="Ampliar foto ${k+1}"><img src="img/photography/${n(k)}.webp?v=20261209c" alt="Fotografia de Bruno Crodri, ${k+1}" width="${Math.round(FOTOS[k]*1000)}" height="1000" ${k>3?'loading="lazy"':''} decoding="async"></button>`;
+  const im=k=>`<button style="--r:${FOTOS[k]}" data-k="${k}" aria-label="Ampliar foto ${k+1}"><img src="img/photography/${n(k)}.webp?v=20261209d" alt="Fotografia de Bruno Crodri, ${k+1}" width="${Math.round(FOTOS[k]*1000)}" height="1000" ${k>3?'loading="lazy"':''} decoding="async"></button>`;
   let out='',k=0;
   const G='clamp(10px,1.6vw,28px)';
   // número ímpar de fotos: a primeira abre a página sozinha, grande
@@ -155,7 +155,7 @@ const plb=document.createElement('div');plb.className='plb';plb.setAttribute('ro
 plb.innerHTML='<img alt=""><button class="x cap">Close</button><button class="pv cap" aria-label="Anterior">←</button><button class="nx cap" aria-label="Próxima">→</button><div class="ct"></div>';
 document.body.appendChild(plb);
 let pk=0;
-const pshow=k=>{pk=(k+FOTOS.length)%FOTOS.length;plb.querySelector('img').src=`img/photography/${String(pk+1).padStart(2,'0')}.webp?v=20261209c`;plb.querySelector('.ct').textContent=`${pk+1} / ${FOTOS.length}`;plb.classList.add('open');document.body.style.overflow='hidden'};
+const pshow=k=>{pk=(k+FOTOS.length)%FOTOS.length;plb.querySelector('img').src=`img/photography/${String(pk+1).padStart(2,'0')}.webp?v=20261209d`;plb.querySelector('.ct').textContent=`${pk+1} / ${FOTOS.length}`;plb.classList.add('open');document.body.style.overflow='hidden'};
 const pclose=()=>{plb.classList.remove('open');document.body.style.overflow=''};
 plb.querySelector('.x').onclick=pclose;plb.querySelector('.pv').onclick=()=>pshow(pk-1);plb.querySelector('.nx').onclick=()=>pshow(pk+1);
 plb.querySelector('img').onclick=()=>pshow(pk+1);
