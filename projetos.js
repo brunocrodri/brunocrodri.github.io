@@ -31,4 +31,5 @@ window.PROJ=[
    FOTOS = proporção (largura/altura) de cada foto, na mesma ordem.
    Para esconder a aba: troque true por false. */
 window.SHOW_FOTO=true;
-window.FOTOS=[1.501,0.669,1.498,1.498,1.498,1.498,1.498,1.498,1.509,1.509,0.668,1.509,0.663,1.5,0.667,1.509,1.509,1.498,1.498,1.498,0.668];
+// Photography: cada foto tem um nome fixo (fNN = número na seleção). A ordem desta lista é a ordem no site.
+window.FOTOS=[['f03',1.501],['f59',0.669],['f73',1.498],['f51',1.498],['f52',1.498],['f43',1.498],['f46',1.498],['f50',1.498],['f70',1.509],['f64',1.509],['f58',0.668],['f66',1.509],['f67',0.663],['f56',1.5],['f54',0.667],['f24',1.509],['f22',1.509],['f60',1.498],['f33',1.498],['f45',1.498],['f34',0.668]];
