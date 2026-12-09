@@ -170,7 +170,7 @@ function serie(f){
   <nav class="pn cap" aria-label="Outras séries"><a href="#${prev.s}">← ${esc(prev.t)}</a><a href="#${next.s}">${esc(next.t)} →</a></nav></article>`;
 }
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img=(p,i)=>`img/${p.img||p.s}/${String(i).padStart(2,'0')}.webp`;
+const img=(p,i)=>`img/${p.img||p.s}/${String(i).padStart(2,'0')}.webp${p.v?'?v='+p.v:''}`;
 const sub=p=>[p.cli,p.tipo,p.st].filter(Boolean).join(' · ');
 
 function work(){
