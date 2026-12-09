@@ -81,7 +81,10 @@ main{min-height:70vh}
 @media(min-width:900px){.frames.pair{grid-template-columns:1fr 1fr}.frames.pair img:first-child{grid-column:1/-1}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pn a{color:var(--ink);transition:opacity .2s;padding:6px 0;line-height:1.5}.pn a:hover{opacity:.6}.pn small{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}.pn .nx{text-align:right}
-.contact{padding:clamp(40px,8vw,120px) max(3vw,16px);max-width:760px}
+.contact{padding:clamp(24px,4vw,56px) max(3vw,16px) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,540px) auto;justify-content:space-between;align-items:end;gap:clamp(40px,7vw,120px)}
+.contact figure{margin:0;grid-column:2;grid-row:1}
+.contact figure img{display:block;height:min(calc(100svh - 220px),820px);width:auto;max-width:100%;aspect-ratio:1100/1649;object-fit:cover;background:#151514}
+.contact .txt{grid-column:1;grid-row:1;padding-bottom:4px}
 .contact p{font-size:13px;line-height:1.7;margin:0 0 32px;max-width:520px;text-wrap:pretty}
 .contact dl{display:grid;grid-template-columns:11.5em 1fr;gap:7px 8px;margin:0;font-size:13px}
 .contact dt{color:var(--mut)}
@@ -115,7 +118,7 @@ nav{gap:20px}nav a{padding:4px 0;font-size:11px;line-height:19px}
 .ficha li{display:grid;grid-template-columns:11.5em 1fr;gap:8px}
 .frames{gap:8px}.films{margin-top:28px}.watch{width:100%;justify-content:center}
 .pn{gap:16px;margin-top:40px}.pn a{font-size:11px}
-.contact{padding:32px 16px 48px}.contact p{margin-bottom:28px}
+.contact{padding:16px 16px 48px;grid-template-columns:1fr;gap:32px}.contact figure,.contact .txt{grid-column:1;grid-row:auto}.contact figure img{width:100%;height:auto}.contact p{margin-bottom:28px}
 
 footer{padding:28px 16px;flex-direction:column;gap:10px}
 }
@@ -187,11 +190,12 @@ function project(p){
 }
 function contact(){
   return `<section class="contact"><h1 style="position:absolute;left:-9999px">Contato</h1>
-  <p>Profissional do audiovisual desde 2013 e diretor de fotografia desde 2018, Bruno Crodri desenvolve trabalhos em cinema, documentário e publicidade. Sua prática articula observação, linguagem cinematográfica e colaboração com diretores e equipes de criação.</p>
+  <figure><img src="img/contact/bruno.webp?v=1" alt="Bruno Crodri operando câmera no set" width="1100" height="1649" decoding="async"></figure>
+  <div class="txt"><p>Profissional do audiovisual desde 2013 e diretor de fotografia desde 2018, Bruno Crodri desenvolve trabalhos em cinema, documentário e publicidade. Sua prática articula observação, linguagem cinematográfica e colaboração com diretores e equipes de criação.</p>
   <dl><dt>E-mail</dt><dd><a href="mailto:crodribruno@gmail.com">crodribruno@gmail.com</a></dd>
   <dt>Instagram</dt><dd><a href="https://www.instagram.com/brunocrodri/">@brunocrodri</a></dd>
   <dt>Base</dt><dd>Grande Florianópolis, SC</dd>
-  <dt>DRT</dt><dd>0006379/SC — Diretor de fotografia</dd></dl></section>`;
+  <dt>DRT</dt><dd>0006379/SC — Diretor de fotografia</dd></dl></div></section>`;
 }
 function route(){
   const h=location.hash.slice(1)||'work';
