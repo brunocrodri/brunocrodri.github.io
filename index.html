@@ -88,11 +88,18 @@ main{min-height:70vh}
 .contact dd{margin:0}
 .contact dd a{border-bottom:1px solid var(--line);transition:border-color .2s}.contact dd a:hover{border-color:var(--ink)}
 .ph{width:100%;background:#1a1a19;border:1px solid #232321}
-.photo{display:grid;gap:clamp(40px,9vw,120px);padding:clamp(24px,5vw,72px) max(3vw,16px) 40px;justify-items:center}
-.photo img{display:block;width:100%;height:auto;background:#151514}
-.photo .h{width:min(100%,1180px)}.photo .v{width:min(100%,calc(86vh*.667),620px)}
-.photo .pair{width:min(100%,1180px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
-@media(max-width:700px){.photo{gap:36px;padding:20px 16px 32px}.photo .pair{grid-template-columns:1fr;gap:36px}}
+.photo{padding:clamp(16px,2.4vw,36px) clamp(16px,2.4vw,36px) 48px;display:grid;gap:clamp(10px,1.6vw,28px);max-width:1760px;margin:0 auto}
+.photo .row{display:flex;gap:clamp(10px,1.6vw,28px);margin:0 auto;width:min(100%,var(--w))}
+.photo .row button{flex:var(--r) 1 0;aspect-ratio:var(--r);padding:0;border:0;background:#151514;cursor:zoom-in;min-height:0;display:block}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.photo .row button:hover img{opacity:.88}
+@media(max-width:700px){.photo .row{flex-direction:column;width:100%}.photo .row button{flex:none;width:100%}}
+.plb{position:fixed;inset:0;z-index:50;background:#0b0b0b;display:none;align-items:center;justify-content:center;padding:56px 64px}
+.plb.open{display:flex}.plb img{max-width:100%;max-height:100%;object-fit:contain}
+.plb button{position:absolute;background:none;border:0;color:#edebe6;font:inherit;font-size:13px;letter-spacing:.14em;padding:14px 16px;cursor:pointer;min-height:44px}
+.plb .x{top:6px;right:8px}.plb .pv{left:4px;top:50%;transform:translateY(-50%)}.plb .nx{right:4px;top:50%;transform:translateY(-50%)}
+.plb .ct{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#8a8a86;letter-spacing:.14em}
+@media(max-width:700px){.plb{padding:56px 0}.plb .pv,.plb .nx{top:auto;bottom:2px;transform:none}}
 .series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
 .serie{display:flex;flex-direction:column;gap:6px}.serie .ph{margin-bottom:8px;transition:border-color .3s}.serie:hover .ph{border-color:var(--mut)}
 .serie small{color:var(--mut);font-size:11px}
@@ -131,14 +138,30 @@ const PROJ=window.PROJ,FOTOS=window.FOTOS||[],FOTO=[],SHOW_FOTO=!!window.SHOW_FO
 const app=document.getElementById('app');
 const ph=r=>`<div class="ph" style="aspect-ratio:${r}" role="img" aria-label="Espaço reservado para foto"></div>`;
 function photography(){
-  const im=(k,r)=>`<img src="img/photography/${String(k+1).padStart(2,'0')}.webp" alt="Fotografia de Bruno Crodri, ${k+1}" width="${Math.round(r*1000)}" height="1000" ${k>2?'loading="lazy"':''} decoding="async">`;
-  let out='',k=0;
-  while(k<FOTOS.length){
-    if(FOTOS[k]<1&&FOTOS[k+1]<1){out+=`<div class="pair">${im(k,FOTOS[k])}${im(k+1,FOTOS[k+1])}</div>`;k+=2}
-    else{out+=`<div class="${FOTOS[k]<1?'v':'h'}">${im(k,FOTOS[k])}</div>`;k++}
+  const n=k=>String(k+1).padStart(2,'0');
+  const im=k=>`<button style="--r:${FOTOS[k]}" data-k="${k}" aria-label="Ampliar foto ${k+1}"><img src="img/photography/${n(k)}.webp" alt="Fotografia de Bruno Crodri, ${k+1}" width="${Math.round(FOTOS[k]*1000)}" height="1000" ${k>3?'loading="lazy"':''} decoding="async"></button>`;
+  let out='';
+  for(let k=0;k<FOTOS.length;k+=2){
+    const two=k+1<FOTOS.length,sum=two?FOTOS[k]+FOTOS[k+1]:FOTOS[k];
+    // linha nunca mais alta que ~78% da tela; foto sozinha fica do tamanho de meia linha
+    const w=two?`min(100%,calc(78vh*${sum.toFixed(3)}))`:`calc((100% - clamp(10px,1.6vw,28px))*.5)`;
+    out+=`<div class="row" style="--w:${w}">${im(k)}${two?im(k+1):''}</div>`;
   }
   return `<section class="photo"><h1 style="position:absolute;left:-9999px">Photography</h1>${out}</section>`;
 }
+const plb=document.createElement('div');plb.className='plb';plb.setAttribute('role','dialog');plb.setAttribute('aria-label','Foto ampliada');
+plb.innerHTML='<img alt=""><button class="x cap">Close</button><button class="pv cap" aria-label="Anterior">←</button><button class="nx cap" aria-label="Próxima">→</button><div class="ct"></div>';
+document.body.appendChild(plb);
+let pk=0;
+const pshow=k=>{pk=(k+FOTOS.length)%FOTOS.length;plb.querySelector('img').src=`img/photography/${String(pk+1).padStart(2,'0')}.webp`;plb.querySelector('.ct').textContent=`${pk+1} / ${FOTOS.length}`;plb.classList.add('open');document.body.style.overflow='hidden'};
+const pclose=()=>{plb.classList.remove('open');document.body.style.overflow=''};
+plb.querySelector('.x').onclick=pclose;plb.querySelector('.pv').onclick=()=>pshow(pk-1);plb.querySelector('.nx').onclick=()=>pshow(pk+1);
+plb.querySelector('img').onclick=()=>pshow(pk+1);
+plb.addEventListener('click',e=>{if(e.target===plb)pclose()});
+let tx=null;plb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+plb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)pshow(pk+(d<0?1:-1));tx=null});
+addEventListener('keydown',e=>{if(!plb.classList.contains('open'))return;if(e.key==='Escape')pclose();if(e.key==='ArrowRight')pshow(pk+1);if(e.key==='ArrowLeft')pshow(pk-1)});
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('.photo .row button');if(b)pshow(+b.dataset.k)});
 function serie(f){
   const k=FOTO.indexOf(f),prev=FOTO[(k-1+FOTO.length)%FOTO.length],next=FOTO[(k+1)%FOTO.length];
   return `<article class="proj book"><h1>${esc(f.t)}</h1><ul class="ficha"><li><b>${esc(f.lugar)}</b></li><li>Fotografia <b>Bruno Crodri</b></li></ul>
