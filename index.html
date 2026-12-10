@@ -190,7 +190,7 @@ const sub=p=>[p.cli,p.tipo,p.st].filter(Boolean).join(' · ');
 
 function work(){
   return `<h1 class="sr-only" style="position:absolute;left:-9999px">Trabalhos</h1><div class="grid${PROJ.length>8?' many':''}">${PROJ.map((p,k)=>`
-  <div><a class="tile" href="#${p.s}"><img src="img/${p.img||p.s}/capa.webp" alt="Frame de ${esc(p.t)}, direção de fotografia de Bruno Crodri" ${k>3?'loading="lazy"':''} decoding="async" width="900" height="377"><span class="t"><span class="cap">${esc(p.t)}</span><small class="cap">${esc(sub(p))}</small></span></a>
+  <div><a class="tile" href="#${p.s}"><img src="img/${p.img||p.s}/capa.webp${p.v?'?v='+p.v:''}" alt="Frame de ${esc(p.t)}, direção de fotografia de Bruno Crodri" ${k>3?'loading="lazy"':''} decoding="async" width="900" height="377"><span class="t"><span class="cap">${esc(p.t)}</span><small class="cap">${esc(sub(p))}</small></span></a>
   <a class="below" href="#${p.s}" tabindex="-1"><span class="cap">${esc(p.t)}</span><small class="cap">${esc(sub(p))}</small></a></div>`).join('')}</div>`;
 }
 function project(p){
