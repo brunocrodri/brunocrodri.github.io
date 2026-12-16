@@ -81,7 +81,7 @@ main{min-height:70vh}
 @media(min-width:900px){.frames.pair{grid-template-columns:1fr 1fr}.frames.pair img:first-child,.frames.pair img:last-child:nth-child(even){grid-column:1/-1}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pn a{color:var(--ink);transition:opacity .2s;padding:6px 0;line-height:1.5}.pn a:hover{opacity:.6}.pn small{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}.pn .nx{text-align:right}
-.contact{min-height:calc(100svh - 225px);padding:24px max(3vw,16px) 40px;display:grid;grid-template-columns:auto minmax(0,420px);justify-content:center;align-content:center;align-items:end;gap:clamp(40px,4.5vw,72px)}
+.contact{min-height:calc(100svh - 225px);padding:24px max(3vw,16px) 40px;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:end;gap:clamp(40px,4.5vw,72px)}
 .contact figure{margin:0;grid-column:1;grid-row:1}
 .contact figure img{display:block;height:min(calc(100svh - 295px),600px);width:auto;max-width:100%;aspect-ratio:var(--fr,4/5);object-fit:cover;object-position:50% 42%;background:#151514}
 .contact .txt{grid-column:2;grid-row:1}
@@ -206,7 +206,7 @@ function project(p){
 function contact(){
   return `<section class="contact"><h1 style="position:absolute;left:-9999px">Contato</h1>
   <figure><img src="img/contact/bruno.webp?v=1" alt="Bruno Crodri operando câmera no set" width="1100" height="1649" decoding="async"></figure>
-  <div class="txt"><p>Profissional do audiovisual desde 2013 e diretor de fotografia desde 2018, Bruno Crodri desenvolve trabalhos em cinema, documentário e publicidade. Sua prática articula observação, linguagem cinematográfica e colaboração com diretores e equipes de criação.</p>
+  <div class="txt">
   <div class="it"><h2>E-mail</h2><a href="mailto:crodribruno@gmail.com">crodribruno@gmail.com</a></div>
   <div class="it"><h2>Instagram</h2><a href="https://www.instagram.com/brunocrodri/">@brunocrodri</a></div>
   <div class="it"><h2>Base</h2>Grande Florianópolis, SC</div>
