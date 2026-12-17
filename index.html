@@ -48,7 +48,7 @@ nav a[aria-current=page],nav a:hover{color:var(--ink)}
 </style>
 <header>
   <a class="brand" href="#work" aria-label="Bruno Crodri, voltar para o início"><b>BRUNO CRODRI</b><span class="cap" style="font-size:11px">Director of Photography</span></a>
-  <nav aria-label="Principal"><a class="cap" href="#work" data-nav="work">Work</a><a class="cap" href="#photography" data-nav="photography">Photography</a><a class="cap" href="#contact" data-nav="contact">Contact</a></nav>
+  <nav aria-label="Principal"><a class="cap" href="#work" data-nav="work">Work</a><a class="cap" href="#photography" data-nav="photography">Photo</a><a class="cap" href="#contact" data-nav="contact">Contact</a></nav>
 </header>
 
 <style>
@@ -141,7 +141,7 @@ const PROJ=window.PROJ,FOTOS=window.FOTOS||[],FOTO=[],SHOW_FOTO=!!window.SHOW_FO
 const app=document.getElementById('app');
 const ph=r=>`<div class="ph" style="aspect-ratio:${r}" role="img" aria-label="Espaço reservado para foto"></div>`;
 function photography(){
-  return `<section class="photo" aria-roledescription="carrossel" aria-label="Photography"><h1 style="position:absolute;left:-9999px">Photography</h1>
+  return `<section class="photo" aria-roledescription="carrossel" aria-label="Photo"><h1 style="position:absolute;left:-9999px">Photo</h1>
   <div class="stage"><div id="pbox" class="pbox"></div><button class="hit l" aria-label="Foto anterior"></button><button class="hit r" aria-label="Próxima foto"></button></div>
   <div class="ctl cap"><button class="pv" aria-label="Foto anterior">←</button><span id="pct" aria-live="polite"></span><button class="nx" aria-label="Próxima foto">→</button></div></section>`;
 }
@@ -217,7 +217,7 @@ function route(){
   const p=PROJ.find(x=>x.s===h),f=SHOW_FOTO?FOTO.find(x=>x.s===h):null;
   const sec=p?'work':f||(SHOW_FOTO&&h==='photography')?'photography':h==='contact'?'contact':'work';
   app.innerHTML=p?project(p):f?serie(f):(SHOW_FOTO&&h==='photography')?photography():h==='contact'?contact():work();
-  document.title=(p||f)?`${(p||f).t} — Bruno Crodri`:sec==='work'?'Bruno Crodri — Director of Photography':`${sec[0].toUpperCase()+sec.slice(1)} — Bruno Crodri`;
+  document.title=(p||f)?`${(p||f).t} — Bruno Crodri`:sec==='work'?'Bruno Crodri — Director of Photography':`${sec==='photography'?'Photo':sec[0].toUpperCase()+sec.slice(1)} — Bruno Crodri`;
   document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===sec));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
   window.scrollTo(0,0);
